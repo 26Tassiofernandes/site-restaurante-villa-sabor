@@ -47,7 +47,7 @@
 
     <!-- CABEÇALHO -->
 
-    <header data-aos="fade-down" data-aos-duration="1500" class="inter font-semibold z-30 w-full px-2 py-8 sm:px-4">
+    <header class="inter font-semibold z-30 w-full px-2 py-8 sm:px-4">
         <div class="flex items-center justify-between mx-auto max-w-7xl">
             <a href="/" title="Kutty Home Page" class="flex items-center">
                 <img src="src/images/logo.png" class="h-14" alt="">
@@ -77,7 +77,7 @@
                         </svg>
                         <span class="sr-only">Abrir Menu</span>
                     </button>
-                    <div class="inter text-[#243E63] absolute gap-4 top-0 left-0 right-0 z-50 flex flex-col p-2 pb-4 m-2 space-y-3 bg-white rounded shadow"
+                    <div class="inter text-[#243E63] bg-white absolute gap-4 top-0 left-0 right-0 z-10 flex flex-col p-2 pb-4 m-2 space-y-3 rounded shadow"
                         x-show.transition="open" @click.away="open = false" x-cloak>
                         <button class="self-end flex-none px-2 ml-2 btn btn-link btn-icon" @click="open = false">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -86,7 +86,7 @@
                                 <line x1="18" y1="6" x2="6" y2="18"></line>
                                 <line x1="6" y1="6" x2="18" y2="18"></line>
                             </svg>
-                            <span class="sr-only">Close Menu</span>
+                            <span class="sr-only">Fechar Menu</span>
                         </button>
                         <a href="#secao-inicio" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Início</a>
                         <a href="#sobre-nos" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Sobre</a>
