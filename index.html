@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Sabor</title>
+
+    <!-- ARQUIVOS CSS -->
+
+    <link rel="stylesheet" href="src/CSS/input.css">
+    <link href="src/CSS/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="src/CSS/style.css">
+
+    <!-- INSTALAÇÃO DO TAILWIND -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- PARA O CABEÇALHO, ESTAMOS USANDO O KUTTY, ENTÃO INSTALAMOS ELE VIA CDN -->
+    <!-- https://kutty.netlify.app/docs/ -->
+
+    <script src="https://cdn.jsdelivr.net/npm/kutty@latest/dist/kutty.min.js"></script>
+    <!-- Single component -->
+    <!-- Include AlpineJS first -->
+    <script src="https://cdn.jsdelivr.net/npm/kutty@latest/dist/alpinejs.min.js"></script>
+    <!-- And then the single component -->
+    <script src="https://cdn.jsdelivr.net/npm/kutty@latest/dist/dropdown.min.js"></script>
+
+    <!-- Link para ativar o scroll no arquivos HTML -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- FONTES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cookie&family=Inder&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Teko:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- INSTALAÇÃO DAS ANIMAÇÕES -->
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header data-aos="fade-down" data-aos-duration="1500" class="inter font-semibold z-30 w-full px-2 py-8 sm:px-4">
+        <div class="flex items-center justify-between mx-auto max-w-7xl">
+            <a href="/" title="Kutty Home Page" class="flex items-center">
+                <img src="src/images/logo.png" class="h-14" alt="">
+                <span class="sr-only">Villa Sabor</span>
+            </a>
+            <div class="flex items-center gap-4 space-x-1">
+                <div class="hidden text-[#243E63] items-center gap-7 space-x-1 md:inline-flex">
+                    <a href="#secao-inicio" class="btn btn-sm btn-link transition duration-500 hover:text-[#C62828]">Início</a>
+                    <a href="#sobre-nos" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Sobre</a>
+                    <a href="#cardapio" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Cardápio</a>
+                    <a href="#servicos" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Serviços</a>
+                    <a href="#chefs" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Chefs</a>
+                    <a href="#clientes" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Clientes</a>
+                    <a href="#blog" class="btn btn-sm btn-link duration-500 hover:text-[#C62828]">Blog</a>
+                    <button class="text-[#243E63] font-bold py-2 px-4 rounded">Entrar</button>
+                </div>
+                <button
+                    class="bg-[#C62828] text-white font-bold py-2 px-4 rounded transition duration-300 hover:bg-[#E53935]">Cadastrar-se</button>
+                <div class="inline-flex md:hidden" x-data="{ open: false }">
+                    <button class="flex-none px-2 btn btn-link btn-sm" @click="open = true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                            class="w-5 h-5">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        <span class="sr-only">Abrir Menu</span>
+                    </button>
+                    <div class="inter text-[#243E63] absolute gap-4 top-0 left-0 right-0 z-50 flex flex-col p-2 pb-4 m-2 space-y-3 bg-white rounded shadow"
+                        x-show.transition="open" @click.away="open = false" x-cloak>
+                        <button class="self-end flex-none px-2 ml-2 btn btn-link btn-icon" @click="open = false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            <span class="sr-only">Close Menu</span>
+                        </button>
+                        <a href="#secao-inicio" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Início</a>
+                        <a href="#sobre-nos" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Sobre</a>
+                        <a href="#cardapio" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Cardápio</a>
+                        <a href="#servicos" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Serviços</a>
+                        <a href="#chefs" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Chefs</a>
+                        <a href="#clientes" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Clientes</a>
+                        <a href="#blog" class="w-full btn btn-link transition duration-500 hover:text-[#C62828]">Blog</a>
+                        <a class="cursor-pointer w-full btn btn-link transition duration-500 hover:text-[#C62828]">Entrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <div id="secao-inicio" class="bg-white inter pb-6 sm:pb-8 lg:pb-12">
+        <div class="py-16 mx-auto max-w-screen-2xl px-4 md:px-8">
+            <section class="flex flex-col justify-between gap-6 sm:gap-10 md:gap-16 lg:flex-row">
+                <!-- content - start -->
+                <div data-aos="fade-right" data-aos-duration="1000" class="flex flex-col justify-center sm:text-center lg:py-12 lg:text-left xl:w-5/12 xl:py-24">
+                    <p class="mb-4 font-semibold text-[#C62828] md:mb-6 md:text-lg xl:text-xl">Uma experiência gastronômica criada com paixão</p>
+
+                    <h1 class="leading-relaxed inter mb-8 text-4xl font-extrabold text-[#243E63] sm:text-5xl md:mb-12 md:text-6xl">Onde o Sabor Encontra a <span class="bg-[#C62828] leading-relaxed p-3 text-white italic">Elegância.</span></h1>
+
+                    <p class="mb-8 leading-relaxed text-[#718096] md:mb-12 lg:w-4/5 xl:text-lg">Pratos elaborados com ingredientes selecionados e técnicas refinadas, pensados para transformar cada refeição em um momento memorável.</p>
+
+                    <div class="flex flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
+                        <a href="#sobre-nos"
+                            class="inline-block rounded-lg bg-[#C62828] px-8 py-3 text-center text-sm font-semibold text-white outline-none transition duration-300 hover:bg-[#E53935] md:text-base">Quem somos</a>
+
+                        <a href="#cardapio"
+                            class="inline-block rounded-lg bg-gray-200 px-8 py-3 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-300 focus-visible:ring active:text-gray-700 md:text-base">Cardápio</a>
+                    </div>
+                </div>
+                <!-- content - end -->
+
+                <!-- image - start -->
+                <div data-aos="fade-left" data-aos-duration="1000" class="h-48 overflow-hidden rounded-lg bg-gray-100 shadow-lg lg:h-auto xl:w-5/12">
+                    <img src="src/images/hero-image.avif" loading="lazy" alt="Photo by Fakurian Design"
+                        class="h-full w-full object-cover object-center" />
+                </div>
+                <!-- image - end -->
+            </section>
+        </div>
+    </div>
+
+    <!-- SOBRE NÓS -->
+
+    <div id="sobre-nos" class="inter p-6 py-16">
+        <div data-aos="fade-up" data-aos-duration="1500" class="lg:max-w-7xl max-w-xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="aspect-308/213">
+                    <img src="src/images/sobre-nos-image.avif" alt="Image"
+                        class="object-cover rounded-lg w-full h-full" />
+                </div>
+                <div>
+                    <p class="font-bold text-[#C62828]">Desde 2018</p>
+                    <h2 class="text-4xl font-extrabold text-[#243E63] mb-6">Quem somos</h2>
+                    <p class="text-[#718096] text-[15px] leading-6">
+                    No Villa Sabor, acreditamos que a gastronomia é uma forma de arte — uma experiência que desperta sentidos, cria memórias e conecta pessoas. <br> <br>
+
+                    Cada prato que sai da nossa cozinha é resultado de técnica, sensibilidade e uma seleção criteriosa de ingredientes. Unimos tradição e inovação para oferecer uma experiência que vai além do paladar. <br> <br>
+
+                    Nosso espaço foi pensado para acolher, inspirar e transformar cada encontro em um momento especial. Aqui, cada detalhe importa — do aroma que envolve o ambiente à apresentação impecável de cada criação.
+                    </p>
+                    <ul class="list-disc text-[15px] text-[#718096] space-y-2 pl-4 mt-6">
+                        <li>Ingredientes selecionados com rigor</li>
+                        <li>Criações autorais e sofisticadas</li>
+                        <li>Atendimento atencioso e personalizado</li>
+                        <li>Experiências que permanecem na memória</li>
+                    </ul>
+                    <div class="mt-6">
+                        <a href="#secao-escolher"
+                        class="inline-block rounded-lg bg-[#C62828] px-8 py-3 text-center text-sm font-semibold text-white outline-none transition duration-300 hover:bg-[#E53935] md:text-base">Por que nos escolher?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARDÁPIO -->
+
+    <div id="cardapio" class="bg-white inter py-6 sm:py-8 lg:py-12">
+        <div class="mx-auto py-16 max-w-screen-2xl px-4 md:px-8">
+            <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <h2 class="text-4xl font-extrabold text-[#243E63] mb-6">Veja nosso <span class="bg-[#C62828] p-3 text-white italic">Cardápio.</span></h2>
+                <a onclick="mostrarSecao('principal'); return false;"
+                class="cursor-pointer inline-block rounded-lg border bg-white px-4 py-2 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-100 focus-visible:ring active:bg-gray-200 md:px-8 md:py-3 md:text-base">Principal
+                </a>
+                <a onclick="mostrarSecao('hamburguer'); return false;"
+                class="cursor-pointer inline-block rounded-lg border bg-white px-4 py-2 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-100 focus-visible:ring active:bg-gray-200 md:px-8 md:py-3 md:text-base">Hambúrgueres
+                </a>
+                <a onclick="mostrarSecao('sobremesa'); return false;"
+                class="cursor-pointer inline-block rounded-lg border bg-white px-4 py-2 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-100 focus-visible:ring active:bg-gray-200 md:px-8 md:py-3 md:text-base">Sobremesas
+                </a>
+                <a onclick="mostrarSecao('drinks'); return false;"
+                class="cursor-pointer inline-block rounded-lg border bg-white px-4 py-2 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-100 focus-visible:ring active:bg-gray-200 md:px-8 md:py-3 md:text-base">Drinks
+                </a>
+            </div>
+
+
+            <!-- PRINCIPAL -->
+
+            <div id="secao-principal" class="grid gap-x-4 gap-y-8 sm:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-1.jpg"
+                            loading="lazy" alt="Photo by Rachit Tank"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Medalhão Villa Sabor</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$30,90</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$40,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-2.jpg"
+                            loading="lazy" alt="Photo by Galina N"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Camarões Dourados ao Alho e Ervas</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$39,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-3.jpg"
+                            loading="lazy" alt="Photo by eniko kis"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Coxas Rústicas da Casa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$64,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-4.jpg"
+                            loading="lazy" alt="Photo by Irene Kredenets"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Clássico Italiano Villa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$92,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-5.jpg"
+                            loading="lazy" alt="Photo by Charles Deluvio"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Peixe Fresco do Chef</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$74,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-6.jpg"
+                            loading="lazy" alt="Photo by Fernando Lavin"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Anéis Crocantes Artesanais</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$19,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-7.jpg"
+                            loading="lazy" alt="Photo by Kiran CK"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Risotto Rústico de Carne</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$54,90</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$74,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div data-aos="fade-up" data-aos-duration="1500">
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/principal/principal-8.jpg"
+                            loading="lazy" alt="Photo by Fakurian Design"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Frango Grelhado à Mediterrânea</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$39,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+            </div>
+
+            <!-- HAMBÚRGUERES -->
+
+            <div id="secao-hamburguer" class="hidden gap-x-4 gap-y-8 sm:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- product - start -->
+                <div> 
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-1.jpg"
+                            loading="lazy" alt="Photo by Rachit Tank"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Villa Prime</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$29,99</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$39,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-2.jpg"
+                            loading="lazy" alt="Photo by Galina N"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Brasa Nobre (4 und)</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$74,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-3.jpg"
+                            loading="lazy" alt="Photo by eniko kis"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Mediterrâneo</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$52,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-4.jpg"
+                            loading="lazy" alt="Photo by Irene Kredenets"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Duplo Villa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$59,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-5.jpg"
+                            loading="lazy" alt="Photo by Charles Deluvio"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Black Truffle</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$44,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-6.jpg"
+                            loading="lazy" alt="Photo by Fernando Lavin"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Clássico da Casa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$45,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-7.jpg"
+                            loading="lazy" alt="Photo by Kiran CK"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Picante Elegance</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">$53,99</span>
+                            <span class="mb-0.5 text-red-500 line-through">$63,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/hamburguers/hamburguer-8.jpg"
+                            loading="lazy" alt="Photo by Fakurian Design"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Gourmet Supreme</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$67,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+            </div>
+
+            <!-- SOBREMESAS -->
+
+            <div id="secao-sobremesa" class="hidden gap-x-4 gap-y-8 sm:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-1.jpg"
+                            loading="lazy" alt="Photo by Rachit Tank"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Brownie Intenso da Casa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$19,99</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$29,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-2.jpg"
+                            loading="lazy" alt="Photo by Galina N"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Taça Suprema de Oreo</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$24,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-3.jpg"
+                            loading="lazy" alt="Photo by eniko kis"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Delícia de Amoras Silvestres</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$15,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-4.jpg"
+                            loading="lazy" alt="Photo by Irene Kredenets"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Harmonia Tropical</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$27,99</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-5.jpg"
+                            loading="lazy" alt="Photo by Charles Deluvio"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Pudim Imperial</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$20,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-6.jpg"
+                            loading="lazy" alt="Photo by Fernando Lavin"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Cupcake Elegance</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$10,00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-7.jpg"
+                            loading="lazy" alt="Photo by Kiran CK"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                        
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Donuts Glaceados Villa</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$9,00</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/sobremesa/sobremesa-8.jpg"
+                            loading="lazy" alt="Photo by Fakurian Design"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Petit Frutas da Estação</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$16,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+            </div>
+
+            <!-- DRINKS -->
+
+            <div id="secao-drinks" class="hidden gap-x-4 gap-y-8 sm:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-1.jpg"
+                            loading="lazy" alt="Photo by Rachit Tank"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Rubí de Morango</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$29,90</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$39,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-2.jpg"
+                            loading="lazy" alt="Photo by Galina N"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Blue Ocean</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$32,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-3.jpg"
+                            loading="lazy" alt="Photo by eniko kis"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Sunset de Laranja</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$27,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-4.jpg"
+                            loading="lazy" alt="Photo by Irene Kredenets"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Brisa de Melancia</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$28,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-5.jpg"
+                            loading="lazy" alt="Photo by Charles Deluvio"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Kiwi Fresh</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$22,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-6.jpg"
+                            loading="lazy" alt="Photo by Fernando Lavin"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Tropical Paradise</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$34,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-7.jpg"
+                            loading="lazy" alt="Photo by Kiran CK"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                        <span
+                            class="absolute left-0 top-0 rounded-br-lg bg-[#C62828] font-bold px-3 py-1.5 text-sm uppercase tracking-wider text-white">Promoção</span>
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Acerola Energy</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$20,90</span>
+                            <span class="mb-0.5 text-red-500 line-through">R$26,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+
+                <!-- product - start -->
+                <div>
+                    <a href="#" class="group relative mb-2 block h-80 overflow-hidden rounded-lg bg-gray-100 lg:mb-3">
+                        <img src="src/images/cardapio/drinks/drink-8.jpg"
+                            loading="lazy" alt="Photo by Fakurian Design"
+                            class="h-full w-full object-cover object-center transition duration-200 group-hover:scale-110" />
+                    </a>
+
+                    <div>
+                        <a href="#" class="hover:gray-800 mb-1 text-[#718096] transition duration-100 lg:text-lg">Limonatto Premium</a>
+
+                        <div class="flex items-end gap-2">
+                            <span class="font-bold text-gray-800 lg:text-lg">R$26,90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- product - end -->
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- SERVIÇOS -->
+
+    <div id="servicos" class="bg-white mb-16 inter py-6 sm:py-8 lg:py-12">
+        <div class="mx-auto max-w-screen-2xl py-16 px-4 md:px-8">
+            <!-- text - start -->
+            <div data-aos="fade-up" data-aos-duration="1500" class="mb-10 md:mb-16">
+                <h2 class="text-4xl font-extrabold text-[#243E63] mb-6 text-center">Serviços <span class="bg-[#C62828] p-3 text-white italic">incríveis.</span></h2>
+
+                <p class="mx-auto max-w-3xl text-center text-[#718096] md:text-lg">No Villa Sabor, cada experiência é cuidadosamente planejada para proporcionar mais do que uma refeição — oferecemos momentos memoráveis, com atenção impecável e sabores que encantam.</p>
+            </div>
+            <!-- text - end -->
+
+            <div class="grid gap-12 sm:grid-cols-2 xl:grid-cols-3 xl:gap-16">
+                <!-- feature - start -->
+                <div data-aos="fade-up" data-aos-duration="1000" class="flex flex-col items-center">
+                    <div
+                        class="mb-6 flex h-12 w-12 items-center justify-center md:h-14 md:w-14 md:rounded-xl">
+                        <img src="src/images/icons/icon-alta-gastronomia.png" alt="">
+                    </div>
+
+                    <h3 class="mb-2 text-center text-lg text-[#243E63] font-bold md:text-xl">Alta Gastronomia</h3>
+                    <p class="mb-2 text-center text-[#718096]">Pratos autorais preparados com ingredientes selecionados e técnicas refinadas, combinando tradição e inovação em cada criação.</p>
+                    <a href="#"
+                        class="font-bold text-[#C62828] transition duration-100">Saiba mais</a>
+                </div>
+                <!-- feature - end -->
+
+                <!-- feature - start -->
+                <div data-aos="fade-up" data-aos-duration="1500" class="flex flex-col items-center">
+                    <div
+                        class="mb-6 flex h-12 w-12 items-center justify-center text-white md:h-14 md:w-14 md:rounded-xl">
+                        <img src="src/images/icons/icon-atendimento.png" alt="">
+                    </div>
+
+                    <h3 class="mb-2 text-center text-lg text-[#243E63]  font-bold md:text-xl">Atendimento Personalizado</h3>
+                    <p class="mb-2 text-center text-[#718096]">Nossa equipe é treinada para oferecer um serviço elegante, atencioso e discreto, garantindo conforto e exclusividade.</p>
+                    <a href="#"
+                        class="font-bold text-[#C62828] transition duration-100">Saiba mais</a>
+                </div>
+                <!-- feature - end -->
+
+                <!-- feature - start -->
+                <div data-aos="fade-up" data-aos-duration="2000" class="flex flex-col items-center">
+                    <div
+                        class="mb-6 flex h-12 w-12 items-center justify-center rounded-lg md:h-14 md:w-14 md:rounded-xl">
+                        <img src="src/images/icons/icon-vinho.png" alt="">
+                    </div>
+
+                    <h3 class="mb-2 text-center text-lg text-[#243E63]  font-bold md:text-xl">Carta de Vinhos Selecionada</h3>
+                    <p class="mb-2 text-center text-[#718096]">Rótulos nacionais e internacionais escolhidos para harmonizar perfeitamente com nossos pratos e elevar sua experiência.</p>
+                    <a href="#"
+                        class="font-bold text-[#C62828] transition duration-100">Saiba mais</a>
+                </div>
+                <!-- feature - end -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- POR QUE NOS ESCOLHER? -->
+
+    <h2 id="secao-escolher" class="inter text-4xl font-extrabold text-[#243E63] mb-6 text-center">Por que nos escolher?</h2>
+    <section class="inter px-4 py-24 mx-auto max-w-7xl">
+        <div data-aos="fade-left" data-aos-duration="1500" class="grid items-center grid-cols-1 mb-24 md:grid-cols-2 gap-y-10 md:gap-y-32 gap-x-10 md:gap-x-24">
+            <div>
+                <h2
+                    class="text-[#243E63] mb-4 text-2xl font-extrabold tracking-tight md:leading-tight sm:text-left md:text-4xl">
+                    Ingredientes <span class="bg-[#C62828] p-3 text-white italic">Selecionados</span></h2>
+                <p class="mb-5 text-base text-[#718096] sm:text-left md:text-lg">
+                    Trabalhamos com insumos frescos e cuidadosamente escolhidos, garantindo qualidade, autenticidade e excelência em cada prato servido.
+                </p>
+                <a href="#" class="w-full btn font-bold text-[#243E63] btn-dark btn-lg sm:w-auto">Veja nosso cardápio</a>
+            </div>
+            <img src="src/images/fotos-escolher/foto-1.jpg" alt="">
+        </div>
+        <div data-aos="fade-right" data-aos-duration="2000"
+            class="grid flex-col-reverse items-center grid-cols-1 md:grid-cols-2 gap-y-10 md:gap-y-32 gap-x-10 md:gap-x-24">
+            <div class="order-0 md:order-2">
+                <h2
+                    class="text-[#243E63] mb-4 text-2xl font-extrabold tracking-tight md:leading-tight sm:text-left md:text-4xl">
+                    Atendimento de <span class="bg-[#C62828] p-3 text-white italic">Alto Padrão</span></h2>
+                <p class="mb-5 text-base text-[#718096] sm:text-left md:text-lg">
+                    Nossa equipe proporciona um serviço elegante, atencioso e personalizado, criando uma experiência acolhedora e sofisticada do início ao fim.
+                </p>
+                <a href="#" class="w-full btn font-bold text-[#243E63] btn-dark btn-lg sm:w-auto">Reserve sua mesa</a>
+            </div>
+            <img src="src/images/fotos-escolher/foto-2.avif" alt="">
+        </div>
+        
+    </section>
+
+    <!-- STATUS -->
+
+    <div data-aos="fade-up" data-aos-duration="2000" class="inter p-8 min-h-87.5 flex flex-col items-center justify-center">
+        <h2 class="inter text-4xl font-extrabold text-[#243E63] mb-20 text-center">Nossos Números</h2>
+        <div class="grid lg:grid-cols-4 sm:grid-cols-2 gap-6 max-lg:gap-12">
+            <div class="text-center">
+                <h3 class="text-[#243E63] text-4xl font-bold">99<span class="text-[#C62828]">K+</span></h3>
+                <h6 class="text-base font-semibold mt-6">Clientes atendidos</h6>
+                <p class="text-[15px] text-[#718096] mt-3 leading-relaxed">Histórias, encontros e celebrações que passaram por nossas mesas ao longo dos anos.</p>
+            </div>
+            <div class="text-center">
+                <h3 class="text-[#243E63] text-4xl font-bold">250<span class="text-[#C62828]">+</span></h3>
+                <h6 class="text-base font-semibold mt-6">Pratos Servidos por Dia</h6>
+                <p class="text-[15px] text-[#718096] mt-3 leading-relaxed">Uma cozinha em constante movimento, entregando qualidade e excelência em cada detalhe.</p>
+            </div>
+            <div class="text-center">
+                <h3 class="text-[#243E63] text-4xl font-bold">98<span class="text-[#C62828]">%</span></h3>
+                <h6 class="text-base font-semibold mt-6">Avaliação de Satisfação</h6>
+                <p class="text-[15px] text-[#718096] mt-3 leading-relaxed">Experiências que conquistam paladares e fazem nossos clientes voltarem.</p>
+            </div>
+            <div class="text-center">
+                <h3 class="text-[#243E63] text-4xl font-bold">8<span class="text-[#C62828]"> anos</span></h3>
+                <h6 class="text-base font-semibold mt-6">De Tradição e Excelência</h6>
+                <p class="text-[15px] text-[#718096] mt-3 leading-relaxed">Construindo memórias e elevando o padrão da gastronomia local.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHEFES -->
+
+    <section id="chefs" class="inter py-24">
+        <div data-aos="fade-up" data-aos-duration="2000" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center flex-col lg:flex-row md:mt-20">
+                <div class="w-full lg:w-1/2 text-center md:text-left">
+                    <h2
+                        class="inter text-4xl font-extrabold text-[#243E63] mb-6 text-center lg:text-left">
+                        Talento que Inspira, Sabor que Encanta</h2>
+                    <p class="text-lg text-[#718096] mb-16 text-center lg:text-left">Uma equipe criativa e comprometida em oferecer atendimento impecável e pratos que despertam os sentidos.</p>
+                    <a href="#"
+                    class="inline-block rounded-lg bg-[#C62828] px-8 py-3 text-center text-sm font-semibold text-white outline-none transition duration-300 hover:bg-[#E53935] md:text-base">Conheça nossos chefs</a>
+                </div>
+                <div class="w-full lg:w-1/2 lg:mt-0 md:mt-40 mt-16 max-lg:max-w-2xl">
+                    <div class="grid grid-cols-1 min-[450px]:grid-cols-2 md:grid-cols-3 gap-8">
+                        <img src="src/images/chefs/chefe-1.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover md:mt-20 mx-auto min-[450px]:mr-0" />
+                        <img src="src/images/chefs/chefe-2.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover mx-auto min-[450px]:ml-0 md:mx-auto" />
+                        <img src="src/images/chefs/chefe-3.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover md:mt-20 mx-auto min-[450px]:mr-0 md:ml-0" />
+                        <img src="src/images/chefs/chefe-5.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover mx-auto min-[450px]:ml-0 md:mr-0 md:ml-auto" />
+                        <img src="src/images/chefs/chefe-4.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover md:-mt-20 mx-auto min-[450px]:mr-0 md:mx-auto" />
+                        <img src="src/images/chefs/chefe-6.jpg" alt="Team tailwind section"
+                            class="w-44 h-56 rounded-2xl object-cover mx-auto min-[450px]:ml-0 md:mr-0" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+
+    <div id="clientes" class="inter max-w-md sm:max-w-3xl lg:max-w-6xl mx-auto p-4">
+        <div data-aos="fade-up" data-aos-duration="1500" class="py-24 max-w-2xl mx-auto text-center">
+            <h2 class="leading-relaxed inter text-4xl font-extrabold text-[#243E63] mb-6 text-center">Nossos clientes <span class="bg-[#C62828] p-3 text-white italic">nos amam</span></h2>
+            <p class="text-[15px] mt-6 leading-relaxed text-[#718096]">Descubra o que nossos convidados têm a dizer sobre as experiências vividas à mesa — sabores marcantes, atendimento impecável e momentos que ficam na memória.</p>
+        </div>
+
+        <div class="columns-1 sm:columns-2 lg:columns-3 space-y-4 mt-12">
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-1.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Ricardo Almeida</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Uma experiência impecável do início ao fim. O ambiente é sofisticado, o atendimento extremamente atencioso e os pratos simplesmente memoráveis. Voltarei com certeza.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-2.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Ricardo Almeida</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#b5bdc0]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">O melhor restaurante que visitei nos últimos anos. Cada detalhe é pensado com cuidado, desde a apresentação dos pratos até a harmonização com os vinhos.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-3.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Fernanda Costa</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Fui comemorar uma data especial e foi perfeito. Atendimento elegante, pratos autorais incríveis e um ambiente acolhedor e refinado.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-4.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Eduarda Martins</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#b5bdc0]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">O ponto das carnes estava impecável e a carta de vinhos surpreendeu. Dá para perceber a excelência em cada detalhe.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-5.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Camilo Rocha</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">O Villa Sabor entrega muito mais que uma refeição, entrega uma experiência. Atendimento cordial e sabores marcantes.
+                    </p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-6.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Juliana Alves</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#b5bdc0]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Ambiente sofisticado, serviço rápido e pratos muito bem executados. Uma escolha certeira para ocasiões especiais.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-2.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">André Santos</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#b5bdc0]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Os drinks autorais são incríveis e a sobremesa foi simplesmente inesquecível. Já indiquei para vários amigos.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-3.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Larissa Mendes</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Atendimento impecável e comida extraordinária. Um restaurante que realmente se destaca pela qualidade.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1500" class="break-inside-avoid p-6 rounded-lg bg-gray-100 relative w-full">
+                <div class="flex flex-wrap items-center gap-4">
+                    <img src="https://readymadeui.com/team-6.webp"
+                        class="w-14 h-14 rounded-full border-2 border-[#C62828]" />
+                    <div>
+                        <h4 class="text-slate-900 text-[15px] whitespace-nowrap font-semibold">Patrícia Nogueira</h4>
+                        <p class="mt-0.5 text-xs text-slate-500 font-medium">Cliente</p>
+                    </div>
+                </div>
+                <div class="flex space-x-1 mt-4">
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                    <svg class="w-3.5 fill-[#C62828]" viewBox="0 0 14 13" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 0L9.4687 3.60213L13.6574 4.83688L10.9944 8.29787L11.1145 12.6631L7 11.2L2.8855 12.6631L3.00556 8.29787L0.342604 4.83688L4.5313 3.60213L7 0Z" />
+                    </svg>
+                </div>
+                <div class="mt-6">
+                    <p class="text-slate-700 font-normal text-[15px] leading-relaxed">Experiência elegante, pratos bem apresentados e sabores equilibrados. Voltaremos em breve.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- APP -->
+
+    <div class="inter flex flex-col justify-between max-w-xl px-4 mx-auto lg:pt-16 lg:flex-row md:px-8 lg:max-w-7xl">
+        <div class="pt-16 mb-16 lg:mb-0 lg:pt-32 lg:max-w-lg lg:pr-5">
+            <div data-aos="fade-right" data-aos-duration="1500" class="max-w-xl mb-6">
+                <div>
+                    <p class="font-bold text-[#C62828] mb-2">Villa Sabor na palma da sua mão</p>
+                </div>
+                <h2
+                    class="max-w-lg mb-6 font-sans text-3xl font-bold tracking-tight text-[#243E63] sm:text-4xl sm:leading-none">
+                    Baixe nosso app
+                    
+                </h2>
+                <p class="text-base text-[#718096] md:text-lg">
+                Com o aplicativo Villa Sabor, você pode fazer reservas com facilidade, explorar o cardápio completo, conhecer nossos pratos autorais e receber novidades exclusivas em primeira mão.
+                </p>
+            </div>
+            <div data-aos="fade-right" data-aos-duration="1500" class="flex items-center gap-3">
+                <a href="#"
+                class="inline-block rounded-lg bg-[#C62828] px-8 py-3 text-center text-sm font-semibold text-white outline-none transition duration-300 hover:bg-[#E53935] md:text-base">Baixe agora</a>
+
+                <a href="#"
+                class="inline-block rounded-lg bg-gray-200 px-8 py-3 text-center text-sm font-semibold text-gray-500 outline-none ring-indigo-300 transition duration-100 hover:bg-gray-300 focus-visible:ring active:text-gray-700 md:text-base">Saiba mais</a>
+            </div>
+        </div>
+        <div data-aos="fade-left" data-aos-duration="1500">
+            <img src="src/images/app/app.jpg"
+                class="object-cover object-top rounded-2xl w-full h-64 mx-auto lg:h-auto xl:mr-24 md:max-w-sm" alt="" />
+        </div>
+    </div>
+
+    <!-- BLOG -->
+
+    <div id="blog" class="inter p-4 py-16 mt-16">
+        <div data-aos="fade-up" data-aos-duration="1500" class="max-w-6xl mt-16 max-lg:max-w-3xl max-sm:max-w-sm mx-auto">
+            <div class="mx-auto">
+                <h2 class="leading-relaxed inter text-4xl font-extrabold text-[#243E63] mb-6 text-center">Descubra nossas <span class="bg-[#C62828] p-3 text-white italic">Novidades</span></h2>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="2000" class="py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                <div class="bg-white overflow-hidden">
+                    <div class="bg-gray-50 aspect-22/13">
+                        <img src="src/images/blog/wine.jpg" alt="Blog Post 1"
+                            class="w-full h-full object-cover" />
+                    </div>
+                    <div class="px-2 mt-6">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-3">A Arte da Harmonização Perfeita</h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed line-clamp-2">Descubra como escolher o vinho ideal para cada prato e transformar sua refeição em uma experiência sensorial completa.</p>
+                        <p class="text-slate-900 text-sm font-semibold mt-3">15 Março 2026</p>
+                        <a href="javascript:void(0);"
+                            class="mt-6 inline-block px-4 py-1.5 tracking-wider bg-[#C62828] text-white text-sm font-medium">Ler mais</a>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden">
+                    <div class="bg-gray-50 aspect-22/13">
+                        <img src="src/images/blog/secret.jpg" alt="Blog Post 2"
+                            class="w-full h-full object-cover" />
+                    </div>
+                    <div class="px-2 mt-6">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-3">Os Segredos da Nossa Cozinha</h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed line-clamp-2">Conheça os ingredientes selecionados e as técnicas que tornam nossos pratos autorais verdadeiras obras gastronômicas.</p>
+                        <p class="text-slate-900 text-sm font-semibold mt-3">12 Fevereiro 2026</p>
+                        <a href="javascript:void(0);"
+                            class="mt-6 inline-block px-4 py-1.5 tracking-wider bg-[#C62828] text-white text-sm font-medium">Ler mais</a>
+                    </div>
+                </div>
+
+                <div class="bg-white overflow-hidden">
+                    <div class="bg-gray-50 aspect-22/13">
+                        <img src="src/images/blog/gastronomia.jpg" alt="Blog Post 3"
+                            class="w-full h-full object-cover" />
+                    </div>
+                    <div class="px-2 mt-6">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-3">Tendências da Alta Gastronomia</h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed line-clamp-2">Explore as novas influências e movimentos que estão redefinindo a experiência à mesa nos restaurantes contemporâneos.</p>
+                        <p class="text-slate-900 text-sm font-semibold mt-3">05 Janeiro 2026</p>
+                        <a href="javascript:void(0);"
+                            class="mt-6 inline-block px-4 py-1.5 tracking-wider bg-[#C62828] text-white text-sm font-medium">Ler mais</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer data-aos="fade-zoom-in" data-aos-duration="1500" class="bg-white inter">
+        <div class="bg-[#C62828] py-6">
+            <div class="mx-auto max-w-screen-2xl px-4 md:px-8">
+                <div class="flex flex-col items-center justify-between gap-2 md:flex-row">
+                    <div class="mb-3 text-center md:mb-0 md:text-left">
+                        <span class="font-bold uppercase tracking-widest text-gray-100">Newsletter</span>
+                        <p class="text-white">Inscreva-se em nosso Newsletter</p>
+                    </div>
+
+                    <form class="flex w-full gap-2 md:max-w-md">
+                        <input placeholder="Email"
+                            class="w-full flex-1 rounded border border-white bg-white px-3 py-2 text-black placeholder-gray-400" />
+
+                        <button
+                            class="inline-block rounded bg-white px-8 py-2 text-center text-sm font-semibold text-[#C62828] outline-none ring-indigo-300 transition duration-100 hover:bg-gray-100 focus-visible:ring active:text-indigo-600 md:text-base">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-12 lg:pt-16">
+            <div class="mx-auto max-w-screen-2xl px-4 md:px-8">
+                <div class="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-6 lg:gap-8">
+                    <div class="col-span-full lg:col-span-2">
+                        <!-- logo - start -->
+                        <div class="mb-4 lg:-mt-2">
+                            <a href="/" class="inline-flex items-center gap-2 text-xl font-bold text-black md:text-2xl"
+                                aria-label="logo">
+                                <img src="src/images/logo.png" class="h-24 w-48" alt="">
+                            </a>
+                        </div>
+                        <!-- logo - end -->
+
+                        <p class="mb-6 text-[#718096] sm:pr-8">No Villa Sabor, cada detalhe é pensado para transformar momentos simples em celebrações inesquecíveis, onde sabor, sofisticação e hospitalidade caminham lado a lado.</p>
+
+                        <!-- social - start -->
+                        <div class="flex gap-4">
+                            <a href="#" target="_blank"
+                                class="text-gray-400 transition duration-100 hover:text-gray-500 active:text-gray-600">
+                                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+
+                            <a href="#" target="_blank"
+                                class="text-gray-400 transition duration-100 hover:text-gray-500 active:text-gray-600">
+                                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                </svg>
+                            </a>
+
+                            <a href="#" target="_blank"
+                                class="text-gray-400 transition duration-100 hover:text-gray-500 active:text-gray-600">
+                                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                </svg>
+                            </a>
+
+                            
+                        </div>
+                        <!-- social - end -->
+                    </div>
+
+                    <!-- nav - start -->
+                    <div>
+                        <div class="mb-4 font-bold uppercase tracking-widest text-[#243E63]">Cardápio</div>
+
+                        <nav class="flex flex-col gap-4">
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Entradas</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Pratos principais</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Hambúrgueres</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Sobremesas</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Drinks</a>
+                            </div>
+                        </nav>
+                    </div>
+                    <!-- nav - end -->
+
+                    <!-- nav - start -->
+                    <div>
+                        <div class="mb-4 font-bold uppercase tracking-widest text-[#243E63]">Sobre nós</div>
+
+                        <nav class="flex flex-col gap-4">
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Nossa história</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Nossa equipe</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Experiência Villa Sabor</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Blog</a>
+                            </div>
+                        </nav>
+                    </div>
+                    <!-- nav - end -->
+
+                    <!-- nav - start -->
+                    <div>
+                        <div class="mb-4 font-bold uppercase tracking-widest text-[#243E63]">Atendimento</div>
+
+                        <nav class="flex flex-col gap-4">
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Contato</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Localização</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Horário de Funcionamento</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Perguntas frequentes</a>
+                            </div>
+                        </nav>
+                    </div>
+                    <!-- nav - end -->
+
+                    <!-- nav - start -->
+                    <div>
+                        <div class="mb-4 font-bold uppercase tracking-widest text-[#243E63]">Informações Legais</div>
+
+                        <nav class="flex flex-col gap-4">
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Termos de uso</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Política de Privacidade</a>
+                            </div>
+
+                            <div>
+                                <a href="#"
+                                    class="text-[#718096] transition duration-100">Política de Cookies</a>
+                            </div>
+                        </nav>
+                    </div>
+                    <!-- nav - end -->
+                </div>
+
+                <div class="border-t py-8 text-center text-sm text-[#718096]">© 2026 Villa Sabor. Desenvolvido por Tássio
+                    Fernandes </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+<script src="src/JS/script.js" defer></script>
+
+</html>
